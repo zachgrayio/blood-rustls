@@ -12,6 +12,12 @@ blood pkg add github:zachgrayio/blood-rustls@v0.1.0 --name rustls --caps Net --a
 
 Review any requested dependency grants, then run `blood pkg lock` and commit `package.lock`. The package name is `rustls`.
 
+When using a Git dependency, keep the static archive in your **application's** `lib/` directory and add this to the application's `Package` (merge with any existing `ffi` field). Don't edit Blood's dependency cache.
+
+```blood
+ffi: Ffi { common: Link { lib_dirs: ["lib"] } }
+```
+
 ## Development
 
 Install the native library described below first. From this checkout:
