@@ -1,0 +1,21 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: anomalyco/blood/.github/actions/setup-blood@c3b7430d145ebedb7248e0b92a86780d14c8c211 # v0.0.28
+      - name: Install rustls-ffi 0.15.8
+        run: |
+          curl -fsSL --retry 3 https://github.com/rustls/rustls-ffi/releases/download/v0.15.8/rustls-ffi-x86_64-linux-gnu.zip -o "$RUNNER_TEMP/rustls.zip"
+          echo "71f81d6afc9a86bbb8473517e71badfabe4a9d316e0adb17d4b2512d97bf926c  $RUNNER_TEMP/rustls.zip" | sha256sum -c -
+          unzip "$RUNNER_TEMP/rustls.zip" lib/librustls.a
+      - run: blood pkg fetch --frozen
+      - run: blood check --frozen
+      - run: blood test --frozen
