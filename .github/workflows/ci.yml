@@ -16,6 +16,6 @@ jobs:
           curl -fsSL --retry 3 https://github.com/rustls/rustls-ffi/releases/download/v0.15.8/rustls-ffi-x86_64-linux-gnu.zip -o "$RUNNER_TEMP/rustls.zip"
           echo "71f81d6afc9a86bbb8473517e71badfabe4a9d316e0adb17d4b2512d97bf926c  $RUNNER_TEMP/rustls.zip" | sha256sum -c -
           unzip "$RUNNER_TEMP/rustls.zip" lib/librustls.a
-      - run: blood pkg fetch --frozen
+      - run: blood pkg fetch && git diff --exit-code -- package.lock
       - run: blood check --frozen
       - run: blood test --frozen
