@@ -2,7 +2,7 @@
 /// and deadlines. Even with a private root the server name is always checked.
 namespace rustls
 
-@derive(Copy)
+@derive(Copy, Eq, Show)
 pub enum Error {
     InvalidName,
     InvalidProtocol,
